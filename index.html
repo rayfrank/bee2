@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bee, This Is My Heart</title>
+  <meta name="description" content="A surreal little love-letter universe for Bee.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #fff2e2;
+      --ink-soft: rgba(255, 242, 226, 0.78);
+      --sun: #ffbf7a;
+      --rose: #ff8e80;
+      --teal: #89d4cf;
+      --berry: #5a2435;
+      --night: #160c14;
+      --night-soft: rgba(17, 10, 17, 0.58);
+      --glass: rgba(255, 238, 220, 0.11);
+      --stroke: rgba(255, 234, 214, 0.2);
+      --shadow: 0 32px 80px rgba(0, 0, 0, 0.36);
+      --radius-xl: 32px;
+      --radius-lg: 26px;
+      --radius-md: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 174, 123, 0.18), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(137, 212, 207, 0.18), transparent 26%),
+        linear-gradient(135deg, #120911 0%, #24111d 45%, #120911 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(transparent, rgba(255, 255, 255, 0.02)),
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 100%);
+      background-size: auto, 22px 22px;
+      mix-blend-mode: screen;
+      opacity: 0.25;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding-bottom: 88px;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255, 244, 232, 0.14), rgba(255, 244, 232, 0.06));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 28px;
+      align-items: center;
+      padding: 36px 0 44px;
+    }
+
+    .hero-copy {
+      padding: 36px;
+      border-radius: var(--radius-xl);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 221, 198, 0.2);
+      color: var(--sun);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 190, 122, 0.1);
+    }
+
+    .hero h1,
+    .section-title,
+    .big-promise h2 {
+      margin: 18px 0 0;
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 7vw, 6.4rem);
+      max-width: 11ch;
+    }
+
+    .lead {
+      margin: 20px 0 0;
+      font-size: clamp(1rem, 1.6vw, 1.16rem);
+      line-height: 1.8;
+      color: var(--ink-soft);
+      max-width: 62ch;
+    }
+
+    .lead strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button,
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover,
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #261019;
+      background: linear-gradient(135deg, #ffd39c, #ff9787);
+      box-shadow: 0 18px 44px rgba(255, 151, 135, 0.24);
+    }
+
+    .button-secondary {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: rgba(255, 242, 226, 0.88);
+      font-size: 0.92rem;
+    }
+
+    .photo-card {
+      position: relative;
+      padding: 18px;
+      border-radius: 36px;
+      transform: rotate(-2.8deg);
+      overflow: hidden;
+    }
+
+    .photo-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 26px;
+      image-orientation: from-image;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(20, 10, 16, 0.12), rgba(20, 10, 16, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .photo-caption span {
+      display: block;
+      color: rgba(255, 241, 226, 0.82);
+      line-height: 1.55;
+    }
+
+    .photo-caption strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+      color: white;
+    }
+
+    .section {
+      padding: 18px 0;
+    }
+
+    .section-header {
+      max-width: 800px;
+      padding: 12px 4px 22px;
+    }
+
+    .section-title {
+      font-size: clamp(2.3rem, 4.2vw, 4rem);
+    }
+
+    .section-copy {
+      margin: 14px 0 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      min-height: 100%;
+    }
+
+    .card h3 {
+      margin: 0 0 14px;
+      font-family: "Fraunces", serif;
+      font-size: 1.8rem;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .card p {
+      margin: 0;
+      line-height: 1.8;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+
+    .span-4 {
+      grid-column: span 4;
+    }
+
+    .span-5 {
+      grid-column: span 5;
+    }
+
+    .span-7 {
+      grid-column: span 7;
+    }
+
+    .span-12 {
+      grid-column: 1 / -1;
+    }
+
+    .accent-rose {
+      background:
+        linear-gradient(160deg, rgba(255, 141, 128, 0.2), rgba(255, 141, 128, 0.05)),
+        rgba(255, 243, 232, 0.04);
+    }
+
+    .accent-teal {
+      background:
+        linear-gradient(160deg, rgba(137, 212, 207, 0.24), rgba(137, 212, 207, 0.05)),
+        rgba(255, 243, 232, 0.04);
+    }
+
+    .accent-gold {
+      background:
+        linear-gradient(160deg, rgba(255, 191, 122, 0.24), rgba(255, 191, 122, 0.05)),
+        rgba(255, 243, 232, 0.04);
+    }
+
+    .quote-card {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border-radius: var(--radius-xl);
+    }
+
+    .quote-card::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 62%);
+    }
+
+    .quote {
+      position: relative;
+      margin: 0;
+      max-width: 24ch;
+      font-family: "Fraunces", serif;
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+
+    .quote-note {
+      position: relative;
+      margin-top: 16px;
+      max-width: 52ch;
+      color: rgba(255, 242, 226, 0.75);
+      line-height: 1.8;
+    }
+
+    .promise-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 18px;
+    }
+
+    .big-promise {
+      padding: 34px;
+      border-radius: var(--radius-xl);
+    }
+
+    .big-promise h2 {
+      font-size: clamp(2.3rem, 4vw, 4.4rem);
+      max-width: 12ch;
+    }
+
+    .promise-list {
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+
+    .promise-list li {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 242, 226, 0.84);
+      line-height: 1.7;
+    }
+
+    .promise-list strong {
+      color: white;
+    }
+
+    .heart-panel {
+      padding: 34px;
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .heart-panel p {
+      margin: 0;
+      line-height: 1.9;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .reveal {
+      margin-top: 24px;
+      align-self: flex-start;
+    }
+
+    .hidden-letter {
+      margin-top: 20px;
+      padding-top: 0;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: max-height 520ms ease, opacity 360ms ease, transform 360ms ease, padding-top 360ms ease;
+    }
+
+    body.letter-open .hidden-letter {
+      max-height: 320px;
+      opacity: 1;
+      transform: translateY(0);
+      padding-top: 18px;
+    }
+
+    .hidden-letter p {
+      margin: 0;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 242, 226, 0.94);
+    }
+
+    .footer-note {
+      margin: 40px auto 0;
+      width: fit-content;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 242, 226, 0.72);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .promise-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 28px;
+      }
+
+      .photo-card {
+        transform: none;
+      }
+
+      .span-4,
+      .span-5,
+      .span-7 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      main {
+        width: min(100% - 18px, 1120px);
+      }
+
+      .hero-copy,
+      .card,
+      .quote-card,
+      .big-promise,
+      .heart-panel {
+        padding: 24px;
+      }
+
+      .hero h1 {
+        max-width: 9ch;
+      }
+
+      .photo-caption {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy glass">
+        <div class="eyebrow">For Bee, my babe</div>
+        <h1>I built you a tiny universe because normal words feel too small.</h1>
+        <p class="lead">
+          Bee, I love <strong>your exact self</strong>. Your laugh, your softness, your fire, your strange little magic,
+          the way you make life feel warmer and more alive. I never want you to doubt this:
+          I am not in love with some edited version of you. <strong>I love you for you.</strong>
+        </p>
+        <p class="lead">
+          I love our weirdness. I love that milk can somehow become part of our mythology. I love your eye for art,
+          your colors, your feeling, your beautiful mind. Being with you feels like stepping into a gallery where
+          every wall is alive and every light is softer because you are in it.
+        </p>
+        <div class="tag-cloud">
+          <span class="tag">our weird little world</span>
+          <span class="tag">midnight milk energy</span>
+          <span class="tag">art in everything</span>
+          <span class="tag">soft chaos, real love</span>
+        </div>
+        <div class="action-row">
+          <a class="button button-primary" href="#promises">Read My Heart</a>
+          <a class="button button-secondary" href="#letter">One More Thing</a>
+        </div>
+      </div>
+
+      <div class="photo-card glass">
+        <img src="20260415_190456.jpg" alt="A joyful photo of the two of us together.">
+        <div class="photo-caption">
+          <strong>My favorite picture of us</strong>
+          <span>The kind of smile that makes me want to choose you louder, softer, and more intentionally every day.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="constellations">
+      <div class="section-header">
+        <h2 class="section-title">Our love has its own constellations.</h2>
+        <p class="section-copy">
+          Not the ordinary kind. Ours is stitched together with paint, private jokes, random tenderness, and the kind of weirdness
+          that only makes sense when two hearts have already decided they belong near each other.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card glass accent-rose span-4">
+          <h3>Weirdness</h3>
+          <p>
+            I adore the beautiful oddness in us. The unexpected jokes, the unserious moments, the way we can be random
+            and still somehow feel deeply understood. With you, weird never feels awkward. It feels like home.
+          </p>
+        </article>
+
+        <article class="card glass accent-gold span-4">
+          <h3>Milk</h3>
+          <p>
+            Our love for milk is honestly iconic. It is tiny, funny, and weirdly sweet, which is exactly why it matters.
+            I love that even simple things become sacred when they belong to our little world.
+          </p>
+        </article>
+
+        <article class="card glass accent-teal span-4">
+          <h3>Art</h3>
+          <p>
+            I love the art in you and around you. Your energy makes everything feel more textured, more vivid, more worth noticing.
+            You remind me that love can be a masterpiece without ever needing to be perfect.
+          </p>
+        </article>
+
+        <article class="quote-card glass accent-gold span-12">
+          <p class="quote">You are not someone I tolerate. You are someone I treasure.</p>
+          <p class="quote-note">
+            I want you to feel that in the loud moments and the quiet ones. In the normal days. In the overthinking days.
+            In every moment your heart wonders if you are deeply, fully wanted.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="promises">
+      <div class="section-header">
+        <h2 class="section-title">Things I need you to know, clearly.</h2>
+        <p class="section-copy">
+          No mixed signals. No guessing games. Just the truth, spoken plainly and lovingly.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card glass accent-rose span-5">
+          <h3>I love you for who you are.</h3>
+          <p>
+            Not because you are convenient. Not because you always get everything right. Not because of what you can do for me.
+            I love the person you are at your brightest and at your most tired. I love the real you, and that is the one I want.
+          </p>
+        </article>
+
+        <article class="card glass accent-teal span-7">
+          <h3>Taking care of you is not a burden to me.</h3>
+          <p>
+            I do not mind spending on you. Truthfully, I love it. I love making you happy, easing your stress, adding beauty
+            to your day, and showing up in ways you can feel. Caring for you does not subtract from me. It feels natural,
+            generous, and joyful because loving you feels that way too.
+          </p>
+        </article>
+      </div>
+
+      <div class="promise-wrap" id="letter">
+        <section class="big-promise glass accent-gold">
+          <h2>I am ready for deeper intimacy with you.</h2>
+          <ul class="promise-list">
+            <li><strong>Emotionally:</strong> I want to be even more open, more honest, more connected, and more intentional with you.</li>
+            <li><strong>Physically:</strong> I feel ready for us to become more intimate in a way that is tender, mutual, and beautiful for both of us.</li>
+            <li><strong>Always:</strong> I want that closeness to grow from love, trust, safety, and choosing each other well.</li>
+          </ul>
+        </section>
+
+        <section class="heart-panel glass accent-rose">
+          <p>
+            This is me reassuring you with my whole heart: I desire you, I adore you, and I respect you.
+            I do not want to rush you or reduce love to one thing. I want the kind of closeness that feels safe,
+            exciting, honest, and ours. The kind that says, "I am here because I love you deeply."
+          </p>
+
+          <button class="button button-primary reveal" id="reveal-button" type="button">Press Here, Bee</button>
+
+          <div class="hidden-letter" id="hidden-letter">
+            <p>
+              If your heart ever worries, let this settle it: I love you for your spirit, your softness, your art, your weirdness,
+              your beauty, your mind, and your presence. I love caring for you. I love giving to you. I love the thought of growing
+              closer to you. And if you let me, I will keep loving you in ways that feel reassuring, intentional, and real.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <p class="footer-note">Made like a love letter, not a template.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const canvas = document.getElementById("scene");
+    const revealButton = document.getElementById("reveal-button");
+    const hiddenLetter = document.getElementById("hidden-letter");
+
+    let renderer;
+    let scene;
+    let camera;
+    let romanceGroup;
+    let heartMesh;
+    let starfield;
+    let pulse = 0;
+
+    const droplets = [];
+    const artFrames = [];
+    const ribbons = [];
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    function createRenderer() {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function addLights() {
+      const ambient = new THREE.AmbientLight(0xfff1dd, 0.9);
+      const warm = new THREE.PointLight(0xffb37e, 1.3, 40);
+      const teal = new THREE.PointLight(0x7de0d8, 0.95, 40);
+      const rose = new THREE.PointLight(0xff7f8f, 1.1, 40);
+
+      warm.position.set(5, 4, 7);
+      teal.position.set(-6, -2, 6);
+      rose.position.set(0, 5, 3);
+
+      scene.add(ambient, warm, teal, rose);
+    }
+
+    function addStars() {
+      const count = 1200;
+      const positions = new Float32Array(count * 3);
+
+      for (let i = 0; i < count; i += 1) {
+        const radius = 9 + Math.random() * 16;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos((Math.random() * 2) - 1);
+        const x = radius * Math.sin(phi) * Math.cos(theta);
+        const y = radius * Math.sin(phi) * Math.sin(theta) * 0.8;
+        const z = radius * Math.cos(phi);
+
+        positions[(i * 3)] = x;
+        positions[(i * 3) + 1] = y;
+        positions[(i * 3) + 2] = z;
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+      const material = new THREE.PointsMaterial({
+        color: 0xffefd7,
+        size: 0.045,
+        transparent: true,
+        opacity: 0.88
+      });
+
+      starfield = new THREE.Points(geometry, material);
+      scene.add(starfield);
+    }
+
+    function addHeart() {
+      const points = [];
+
+      for (let i = 0; i <= 160; i += 1) {
+        const t = (i / 160) * Math.PI * 2;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = 13 * Math.cos(t) - (5 * Math.cos(2 * t)) - (2 * Math.cos(3 * t)) - Math.cos(4 * t);
+        points.push(new THREE.Vector3(x * 0.12, (y * 0.12) + 0.6, Math.sin(t * 3) * 0.18));
+      }
+
+      const curve = new THREE.CatmullRomCurve3(points, true);
+      const geometry = new THREE.TubeGeometry(curve, 220, 0.06, 18, true);
+      const material = new THREE.MeshStandardMaterial({
+        color: 0xffa18b,
+        emissive: 0xff5f5f,
+        emissiveIntensity: 0.5,
+        roughness: 0.24,
+        metalness: 0.12
+      });
+
+      heartMesh = new THREE.Mesh(geometry, material);
+      heartMesh.position.set(0, 0.25, -1);
+      romanceGroup.add(heartMesh);
+    }
+
+    function addDroplets() {
+      const geometry = new THREE.SphereGeometry(0.5, 28, 28);
+
+      for (let i = 0; i < 14; i += 1) {
+        const material = new THREE.MeshPhysicalMaterial({
+          color: 0xfffcf2,
+          emissive: 0xfff4d8,
+          emissiveIntensity: 0.18,
+          roughness: 0.08,
+          metalness: 0.02,
+          transparent: true,
+          opacity: 0.78
+        });
+
+        const droplet = new THREE.Mesh(geometry, material);
+        const spread = 5.5;
+        droplet.position.set(
+          (Math.random() - 0.5) * spread * 2,
+          (Math.random() - 0.5) * spread * 1.4,
+          (Math.random() - 0.5) * 5
+        );
+        const scaleX = 0.6 + Math.random() * 0.75;
+        const scaleY = 0.9 + Math.random() * 1.5;
+        const scaleZ = 0.6 + Math.random() * 0.75;
+        droplet.scale.set(scaleX, scaleY, scaleZ);
+        droplet.userData = {
+          baseY: droplet.position.y,
+          speed: 0.4 + Math.random() * 0.75,
+          spin: 0.2 + Math.random() * 0.8
+        };
+        droplets.push(droplet);
+        romanceGroup.add(droplet);
+      }
+    }
+
+    function addArtFrames() {
+      const colors = [0xff8d80, 0xffc16f, 0x7ce1d8, 0xff5d8f, 0xf7f0e0];
+      const geometry = new THREE.BoxGeometry(1.1, 1.45, 0.08);
+
+      for (let i = 0; i < 8; i += 1) {
+        const material = new THREE.MeshStandardMaterial({
+          color: colors[i % colors.length],
+          emissive: colors[i % colors.length],
+          emissiveIntensity: 0.14,
+          roughness: 0.35,
+          metalness: 0.04
+        });
+
+        const frame = new THREE.Mesh(geometry, material);
+        frame.position.set(
+          (Math.random() - 0.5) * 10,
+          (Math.random() - 0.5) * 6,
+          -2 + (Math.random() - 0.5) * 4
+        );
+        frame.rotation.set(
+          Math.random() * 0.8,
+          Math.random() * 0.8,
+          Math.random() * 0.8
+        );
+        frame.userData = {
+          baseX: frame.position.x,
+          baseY: frame.position.y,
+          speed: 0.2 + Math.random() * 0.5
+        };
+        artFrames.push(frame);
+        romanceGroup.add(frame);
+      }
+    }
+
+    function addRibbon(offset, color, scale) {
+      const points = [];
+
+      for (let i = 0; i < 7; i += 1) {
+        points.push(
+          new THREE.Vector3(
+            -3 + i + (Math.random() - 0.5) * 0.8,
+            Math.sin(i * 0.8 + offset) * 1.1,
+            Math.cos(i * 0.65 + offset) * 0.9
+          )
+        );
+      }
+
+      const curve = new THREE.CatmullRomCurve3(points);
+      const geometry = new THREE.TubeGeometry(curve, 120, 0.06 * scale, 12, false);
+      const material = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.28,
+        roughness: 0.3,
+        metalness: 0.08
+      });
+
+      const ribbon = new THREE.Mesh(geometry, material);
+      ribbon.position.set(0, offset * 0.15, -1.5 + offset * 0.12);
+      ribbon.rotation.z = offset * 0.2;
+      ribbon.userData = {
+        offset,
+        spin: 0.18 + (scale * 0.08)
+      };
+      ribbons.push(ribbon);
+      romanceGroup.add(ribbon);
+    }
+
+    function initScene() {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 13);
+      romanceGroup = new THREE.Group();
+      scene.add(romanceGroup);
+
+      addLights();
+      addStars();
+      addHeart();
+      addDroplets();
+      addArtFrames();
+      addRibbon(0.3, 0xffa18b, 1);
+      addRibbon(1.6, 0x7de0d8, 0.9);
+      addRibbon(2.8, 0xffcb7a, 0.75);
+    }
+
+    function onResize() {
+      if (!renderer || !camera) {
+        return;
+      }
+
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function animate(time) {
+      const t = time * 0.00055;
+
+      pointer.x += (pointer.tx - pointer.x) * 0.045;
+      pointer.y += (pointer.ty - pointer.y) * 0.045;
+
+      romanceGroup.rotation.y = (t * 0.28) + (pointer.x * 0.4);
+      romanceGroup.rotation.x = Math.sin(t * 0.7) * 0.08 + (pointer.y * 0.22);
+
+      if (starfield) {
+        starfield.rotation.y = t * 0.03;
+        starfield.rotation.x = t * 0.02;
+      }
+
+      droplets.forEach((droplet, index) => {
+        droplet.position.y = droplet.userData.baseY + Math.sin((t * 1.8) + index) * 0.35;
+        droplet.rotation.x += 0.003 * droplet.userData.spin;
+        droplet.rotation.y += 0.0022 * droplet.userData.spin;
+      });
+
+      artFrames.forEach((frame, index) => {
+        frame.position.x = frame.userData.baseX + Math.sin((t * 0.9) + index) * 0.18;
+        frame.position.y = frame.userData.baseY + Math.cos((t * 1.1) + index) * 0.22;
+        frame.rotation.z += 0.002 * frame.userData.speed;
+      });
+
+      ribbons.forEach((ribbon, index) => {
+        ribbon.rotation.y = Math.sin(t + index) * 0.5;
+        ribbon.rotation.x = Math.cos((t * 0.7) + index) * 0.15;
+      });
+
+      if (heartMesh) {
+        pulse *= 0.965;
+        const beat = 1 + pulse * 0.22 + Math.sin(t * 2.4) * 0.02;
+        heartMesh.scale.setScalar(beat);
+        heartMesh.rotation.z = t * 0.16;
+      }
+
+      renderer.render(scene, camera);
+      window.requestAnimationFrame(animate);
+    }
+
+    function setupInteractions() {
+      window.addEventListener("pointermove", (event) => {
+        pointer.tx = ((event.clientX / window.innerWidth) - 0.5) * 2;
+        pointer.ty = ((event.clientY / window.innerHeight) - 0.5) * 2;
+      });
+
+      window.addEventListener("resize", onResize);
+
+      revealButton.addEventListener("click", () => {
+        const isOpen = document.body.classList.toggle("letter-open");
+        revealButton.textContent = isOpen ? "You Are My Safe Place" : "Press Here, Bee";
+        hiddenLetter.setAttribute("aria-hidden", String(!isOpen));
+        pulse = 1;
+      });
+    }
+
+    function boot() {
+      try {
+        createRenderer();
+        initScene();
+        setupInteractions();
+        hiddenLetter.setAttribute("aria-hidden", "true");
+        window.requestAnimationFrame(animate);
+      } catch (error) {
+        canvas.style.display = "none";
+        console.error("Three.js scene could not start:", error);
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
